@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Sobre nosotros - Agrosell nova</title>
+
+    <link rel="stylesheet" th:href="@{/css/styles.css}"/>
+    <link rel="stylesheet" th:href="@{/css/about.css}"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.10.0/font/bootstrap-icons.min.css"/>
+</head>
+<body>
+
+<header class="top-bar">
+    <div class="header-content">
+        <img src="https://i.ibb.co/CjJWMHJ/logo.png" alt="Agrosell Nova" class="logo"/>
+        <h1 class="menu-title">AGROSELL NOVA</h1>
+
+        <div class="panel-option">
+            <button id="panelControl">
+                <a th:href="@{/private/panel_control}" class="menu-icon"><i class="fa fa-cog"></i></a>
+            </button>
+        </div>
+
+        <a th:href="@{/public/carrito}" class="menu-icon"><i class="fas fa-shopping-cart"></i></a>
+
+        <span class="menu-notification">
+            <button id="notificationButton">
+                <!--<i class="fas fa-bell menu-icon"></i>-->
+            </button>
+        </span>
+
+        <span class="username">
+            <th:block th:if="${usuario != null}">
+                <a th:text="${usuario}" th:href="@{/public/cerrar_sesion}"></a>
+            </th:block>
+            <th:block th:unless="${usuario != null}">
+                <a th:href="@{/public/index}">Iniciar sesión</a>
+            </th:block>
+        </span>
+
+        <a th:href="@{/private/perfil}" class="menu-icon">
+            <i class="bi bi-person-circle" style="font-size: 30px;"></i>
+        </a>
+    </div>
+</header>
+
+<nav class="menu-bar" id="menu-bar">
+    <button class="menu-toggle" id="menu-toggle">&#9776;</button>
+    <ul id="menu-items">
+        <li><a th:href="@{/public/inicio}"><i class="fas fa-home"></i> Inicio</a></li>
+        <li><a th:href="@{/public/productos}"><i class="fas fa-box"></i> Productos</a></li>
+        <li><a th:href="@{/public/reservas}"><i class="fas fa-bookmark"></i> Reservas</a></li>
+        <li><a th:href="@{/public/about_us}"><i class="fas fa-info-circle"></i> Sobre nosotros</a></li>
+        <li><a th:href="@{/public/contactanos}"><i class="fas fa-envelope"></i> Contáctanos</a></li>
+        <li><a th:href="@{/public/ayuda}"><i class="fas fa-question-circle"></i> Ayuda</a></li>
+    </ul>
+</nav>
+
+<main>
+
+    <section class="nuestra-mision">
+        <h1 class="mision-title">NUESTRA MISIÓN</h1>
+    </section>
+
+    <img src="/img/campo5.jpg" alt="Nuestra Misión" class="imagen-full">
+    <section class="sobre-nosotros">
+        <div class="contenedor">
+            <h2>Sobre Nosotros</h2>
+            <p>
+                En <strong>Agrosell Nova</strong> creemos en el poder de la tierra y en la
+                dedicación de cada campesino que día a día cultiva con esfuerzo y amor los
+                productos que llegan a tu mesa. Nuestro propósito es construir un puente
+                directo entre productores y consumidores, eliminando los intermediarios
+                para que quienes trabajan el campo reciban un pago justo por su esfuerzo y
+                las familias disfruten de alimentos frescos, naturales y de la mejor
+                calidad.
+            </p>
+            <p>
+                Somos una comunidad comprometida con el desarrollo sostenible, donde cada
+                venta no solo es una transacción, sino una oportunidad para apoyar la
+                economía local, promover el cuidado del medio ambiente y rescatar el valor
+                de la agricultura tradicional. Nos mueve la transparencia, la confianza y
+                el deseo de transformar el futuro del agro a través de la tecnología.
+            </p>
+            <p>
+                Nuestro compromiso va más allá de ofrecer un espacio digital de ventas.
+                Queremos ser una red de apoyo que permita a los campesinos crecer, innovar
+                y compartir su conocimiento con las nuevas generaciones. Cada producto que
+                se vende en nuestra plataforma lleva consigo una historia, un esfuerzo y
+                un sueño que ahora puedes conocer y respaldar.
+            </p>
+            <p>
+                En Agrosell Nova, trabajamos para que el campo florezca, los campesinos
+                prosperen y los consumidores se acerquen nuevamente a sus raíces,
+                disfrutando de lo mejor que nuestra tierra nos ofrece.
+            </p>
+        </div>
+    </section>
+
+    <section class="section section-left">
+        <div class="image-wrap">
+            <img src="/img/campo3.jpg" alt="Ventajas de estar con nosotros">
+        </div>
+        <div class="text-wrap">
+            <h2>Ventajas de estar con nosotros</h2>
+            <p>
+                Al unirte a AgroSell Nova te beneficias de una comunidad que respalda a los pequeños agricultores,
+                garantizando que sus productos lleguen de forma directa a los consumidores. Nuestra plataforma facilita
+                la comercialización sin intermediarios, lo que se traduce en precios justos, mayores ingresos para los
+                productores y alimentos de calidad para las familias. Con nosotros, la innovación se combina con la
+                tradición
+                para asegurar un futuro más sostenible.
+            </p>
+        </div>
+    </section>
+
+    <section class="section section-right">
+        <div class="text-wrap">
+            <h2>¿Por qué nos creamos?</h2>
+            <p>
+                AgroSell Nova nació con la visión de transformar la manera en que los pequeños agricultores venden sus
+                productos,
+                acercando el campo a la ciudad. Queremos reducir la desigualdad y darles voz a quienes trabajan la
+                tierra con esfuerzo,
+                ofreciendo una plataforma digital segura, accesible y pensada para ellos. Somos el reflejo de un futuro
+                más humano,
+                donde la tecnología se pone al servicio de quienes más lo necesitan.
+            </p>
+        </div>
+        <div class="image-wrap">
+            <img src="/img/campo2.jpg" alt="Por qué nos creamos">
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    <div class="footer-container">
+        <div class="footer-column">
+            <h3>Enlaces rápidos</h3>
+            <ul>
+                <li><a th:href="@{/public/inicio}" href="/public/inicio">Inicio</a></li>
+                <li><a th:href="@{/public/contactanos}" href="/public/contactanos">Contáctanos</a></li>
+                <li><a th:href="@{/public/about_us}" href="/public/about_us">Sobre nosotros</a></li>
+                <li><a th:href="@{/public/mapa}" href="/public/mapa">Mapa del sitio</a></li>
+                <li><a th:href="@{/public/404}" href="/public/404">Error 404</a></li>
+                <li><a th:href="@{/public/500}" href="/public/500">Error 500</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-column">
+            <h3>Contacto</h3>
+            <p>📍 Dirección: Calle Principal #123</p>
+            <p>📞 Teléfono: +57 123 456 789</p>
+            <p>📧 Email: <a href="mailto:info@agrosellnova.com">info@agrosellnova.com</a></p>
+        </div>
+
+        <div class="footer-column">
+            <h3>Síguenos</h3>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2024 Agrosell Nova. Todos los derechos reservados. <a th:href="@{/terminos}" href="/terminos">Términos
+            y condiciones</a></p>
+    </div>
+</footer>
+
+<script>
+    document.getElementById('notificationButton').addEventListener('click', function () {
+        alert("No tienes notificaciones pendientes");
+    });
+
+    function debounce(func, wait) {
+        let timeout;
+        return function (...args) {
+            const later = () => {
+                clearTimeout(timeout);
+                func.apply(this, args);
+            };
+            clearTimeout(timeout);
+            timeout = setTimeout(later, wait);
+        };
+    }
+
+    window.addEventListener("scroll", debounce(function () {
+        const menuBar = document.querySelector(".menu-bar");
+        if (window.scrollY > 50) {
+            menuBar.classList.add("scrolled");
+        } else {
+            menuBar.classList.remove("scrolled");
+        }
+    }, 100));
+
+    const toggleButton = document.getElementById('menu-toggle');
+    const menuBar = document.getElementById('menu-bar');
+
+    toggleButton.addEventListener('click', () => {
+        menuBar.classList.toggle('active');
+    });
+
+</script>
+
+</body>
+</html>

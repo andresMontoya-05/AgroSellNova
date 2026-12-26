@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ayuda - Agrosell Nova</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+    <link rel="stylesheet" th:href="@{/css/ayuda.css}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.10.0/font/bootstrap-icons.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+</head>
+<body>
+<header class="top-bar">
+    <div class="header-content">
+        <img src="https://i.ibb.co/CjJWMHJ/logo.png" alt="Agrosell Nova" class="logo">
+        <h1 class="menu-title">AGROSELL NOVA</h1>
+
+        <div class="panel-option">
+            <button id="panelControl">
+                <a th:href="@{/private/panel_control}" class="menu-icon"><i class="fa fa-cog"></i></a>
+            </button>
+        </div>
+
+        <a th:href="@{/public/carrito}" class="menu-icon">
+            <i class="fas fa-shopping-cart"></i>
+        </a>
+
+        <span class="menu-notification">
+            <button id="notificationButton">
+                <!--<i class="fas fa-bell menu-icon"></i>-->
+            </button>
+        </span>
+
+        <span class="username">
+            <th:block th:if="${usuario != null}">
+                <a th:text="${usuario}" th:href="@{/public/cerrar_sesion}"></a>
+            </th:block>
+            <th:block th:unless="${usuario != null}">
+                <a th:href="@{/public/index}">Iniciar sesión</a>
+            </th:block>
+        </span>
+
+        <a th:href="@{/private/perfil}" class="menu-icon">
+            <i class="bi bi-person-circle" style="font-size: 30px;"></i>
+        </a>
+    </div>
+</header>
+
+<nav class="menu-bar" id="menu-bar">
+    <button class="menu-toggle" id="menu-toggle">&#9776;</button>
+    <ul id="menu-items">
+        <li><a th:href="@{/public/inicio}"><i class="fas fa-home"></i> Inicio</a></li>
+        <li><a th:href="@{/public/productos}"><i class="fas fa-box"></i> Productos</a></li>
+        <li><a th:href="@{/public/reservas}"><i class="fas fa-bookmark"></i> Reservas</a></li>
+        <li><a th:href="@{/public/about_us}"><i class="fas fa-info-circle"></i> Sobre nosotros</a></li>
+        <li><a th:href="@{/public/contactanos}"><i class="fas fa-envelope"></i> Contáctanos</a></li>
+        <li><a th:href="@{/public/ayuda}"><i class="fas fa-question-circle"></i> Ayuda</a></li>
+    </ul>
+</nav>
+
+
+<!-- ====== SECCIÓN PRINCIPAL: EN QUÉ PODEMOS AYUDARTE ====== -->
+<section class="help-hero">
+    <div class="help-title">
+        <h1>¿En qué podemos ayudarte?</h1>
+    </div>
+
+</section>
+
+<div class="container">
+    <h2>Centro de Ayuda</h2>
+
+    <div class="card-grid">
+        <!-- Card 1 -->
+        <div class="card" id="card-pqrs">
+            <img src="https://cdn-icons-png.flaticon.com/512/1256/1256650.png" alt="PQRS">
+            <div class="card-content">
+                <h3>Registrar PQRS</h3>
+                <p>Envía una petición, queja, reclamo o sugerencia fácilmente.</p>
+            </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="card" id="card-manual">
+            <img src="https://cdn-icons-png.flaticon.com/512/337/337946.png" alt="Manual de Usuario">
+            <div class="card-content">
+                <h3>Manual de Usuario</h3>
+                <p>Descarga el manual completo en formato PDF.</p>
+            </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="card" id="card-video">
+            <img src="https://cdn-icons-png.flaticon.com/512/2203/2203124.png" alt="Video Tutorial">
+            <div class="card-content">
+                <h3>Video Tutorial</h3>
+                <p>Aprende cómo usar la plataforma paso a paso.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal PQRS -->
+<div class="modal" id="modal-pqrs">
+    <div class="modal-content">
+        <span class="close" id="close-pqrs">&times;</span>
+
+        <div class="ayuda-form" id="ayuda-form">
+            <h3 class="text-center mb-4">Registrar PQRS</h3>
+
+            <form th:action="@{/public/registrarPQRS}" method="post" class="needs-validation" novalidate>
+
+                <div class="mb-3">
+                    <label for="NOMBRE" class="form-label">Nombre completo</label>
+                    <input type="text" class="form-control" id="NOMBRE" name="nombre"
+                           placeholder="Ingresa tu nombre" required/>
+                    <div class="invalid-feedback">Por favor ingresa tu nombre completo.</div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="CORREO" class="form-label">Correo electrónico</label>
+                    <input type="email" class="form-control" id="CORREO" name="correo"
+                           placeholder="Ingresa tu correo" required/>
+                    <div class="invalid-feedback">Por favor ingresa un correo válido.</div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="TELEFONO" class="form-label">Teléfono</label>
+                    <input type="text" class="form-control" id="TELEFONO" name="telefono"
+                           placeholder="Ingresa tu número de teléfono" maxlength="10" required/>
+                    <div class="invalid-feedback">Por favor ingresa tu número de teléfono.</div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="TIPO" class="form-label">Tipo de consulta</label>
+                    <select class="form-select" id="TIPO" name="tipo" required>
+                        <option value="" disabled selected>Selecciona un tipo</option>
+                        <option value="Consulta">Consulta</option>
+                        <option value="Queja">Queja</option>
+                        <option value="Reclamo">Reclamo</option>
+                        <option value="Sugerencia">Sugerencia</option>
+                    </select>
+                    <div class="invalid-feedback">Por favor selecciona un tipo de consulta.</div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="MENSAJE" class="form-label">Consulta o solicitud</label>
+                    <textarea class="form-control" id="MENSAJE" name="mensaje" rows="4"
+                              placeholder="Describe tu consulta o solicitud" required></textarea>
+                    <div class="invalid-feedback">Por favor describe tu consulta o solicitud.</div>
+                </div>
+
+                <button type="submit" class="ayuda-form-enviar">Enviar</button>
+            </form>
+
+        </div>
+    </div>
+</div>
+
+<!-- Modal Video -->
+<div class="modal" id="modal-video">
+    <div class="modal-content">
+        <span class="close" id="close-video">&times;</span>
+        <h3>Video Tutorial</h3>
+        <iframe src="https://www.youtube.com/embed/ysz5S6PUM-U" allowfullscreen></iframe>
+    </div>
+</div>
+
+<script>
+    // Abrir modal PQRS
+    document.getElementById("card-pqrs").onclick = () => {
+        document.getElementById("modal-pqrs").style.display = "flex";
+    };
+
+    // Cerrar modal PQRS
+    document.getElementById("close-pqrs").onclick = () => {
+        document.getElementById("modal-pqrs").style.display = "none";
+    };
+
+    // Descargar manual PDF
+    document.getElementById("card-manual").onclick = () => {
+        const link = document.createElement("a");
+        link.href = "manual-usuario.pdf"; // Cambia por tu archivo real
+        link.download = "Manual_Usuario.pdf";
+        link.click();
+    };
+
+    // Abrir modal video
+    document.getElementById("card-video").onclick = () => {
+        document.getElementById("modal-video").style.display = "flex";
+    };
+
+    // Cerrar modal video
+    document.getElementById("close-video").onclick = () => {
+        document.getElementById("modal-video").style.display = "none";
+    };
+
+    // Cerrar al hacer clic fuera del modal
+    window.onclick = (e) => {
+        if (e.target.classList.contains("modal")) {
+            e.target.style.display = "none";
+        }
+    };
+</script>
+
+<!-- ======= SECCIÓN FAQ ======= -->
+<section class="faq-section">
+    <h2>Preguntas frecuentes</h2>
+
+    <div class="faq-container">
+        <!-- Columna Izquierda: Clientes -->
+        <div class="faq-column">
+            <h3>Clientes</h3>
+
+            <div class="faq-item">
+                <button class="faq-question">¿Cómo puedo registrarme en Agrosell Nova?</button>
+                <div class="faq-answer">
+                    <p>Puedes registrarte haciendo clic en “Crear cuenta” en la parte superior de la página y
+                        completando el formulario con tus datos personales.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">¿Dónde puedo ver mis pedidos?</button>
+                <div class="faq-answer">
+                    <p>En el menú principal, selecciona “Mis pedidos” para ver el historial de compras, estados y
+                        detalles de cada pedido.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">¿Cómo contacto al soporte?</button>
+                <div class="faq-answer">
+                    <p>Puedes comunicarte a través del formulario PQRS disponible en la sección de ayuda o por correo a
+                        soporte@agrosellnova.com.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">¿Qué debo hacer si no recibí confirmación de mi pedido?</button>
+                <div class="faq-answer">
+                    <p>Verifica en tu correo no deseado o bandeja de entrada la confirmación. Si no aparece, comunícate
+                        con nosotros desde la sección “Contáctanos”.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">¿Puedo modificar o cancelar una reserva?</button>
+                <div class="faq-answer">
+                    <p>Sí. Accede a tu cuenta, entra a “Mis Reservas” y selecciona la opción “Modificar” o “Cancelar”
+                        según corresponda.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Columna Derecha: Productores -->
+        <div class="faq-column">
+            <h3>Productores</h3>
+
+            <div class="faq-item">
+                <button class="faq-question">¿Cómo publico mis productos?</button>
+                <div class="faq-answer">
+                    <p>Desde tu cuenta, entra a la sección “Mis productos” y selecciona “Agregar producto”. Completa la
+                        información y sube las imágenes correspondientes.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">¿Cuándo recibo mis pagos?</button>
+                <div class="faq-answer">
+                    <p>Los pagos se procesan automáticamente una vez confirmado el envío y recibido el pedido por parte
+                        del cliente.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">¿Puedo editar la información de mis productos?</button>
+                <div class="faq-answer">
+                    <p>Sí, puedes editar el nombre, precio, descripción e imágenes desde tu panel de control en
+                        cualquier momento.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">¿Dónde puedo encontrar guías o tutoriales para productores?</button>
+                <div class="faq-answer">
+                    <p>En el Centro de Ayuda, bajo la sección de productores, podrás ver tutoriales y descargas sobre
+                        cómo gestionar tus productos y pedidos.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">¿Cómo puedo actualizar el inventario de mis productos?</button>
+                <div class="faq-answer">
+                    <p>Desde tu panel de control, dirígete a “Mis Productos” y ajusta la cantidad disponible en cada uno
+                        de ellos.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<script>
+    // Interactividad de FAQ
+    const faqItems = document.querySelectorAll('.faq-item');
+
+    faqItems.forEach(item => {
+        item.querySelector('.faq-question').addEventListener('click', () => {
+            item.classList.toggle('active');
+        });
+    });
+</script>
+
+<!-- ======= SECCIÓN DE CONTACTO ======= -->
+<section class="contact-section">
+    <div class="contact-content">
+        <h2>¿No te pudimos ayudar?</h2>
+        <p>Si no encontraste la respuesta que buscabas, puedes contactarte directamente con nuestro equipo de
+            soporte.</p>
+        <a th:href="@{/public/contactanos}" class="contact-btn">
+            📧 Contáctanos
+        </a>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="footer-container">
+        <div class="footer-column">
+            <h3>Enlaces rápidos</h3>
+            <ul>
+                <li><a th:href="@{/public/}">Inicio</a></li>
+                <li><a th:href="@{/public/categorias}">Categorías</a></li>
+                <li><a th:href="@{/public/contactanos}">Contáctanos</a></li>
+                <li><a th:href="@{/public/about_us}">Sobre nosotros</a></li>
+                <li><a th:href="@{/public/mapa}">Mapa del sitio</a></li>
+                <li><a th:href="@{/public/404}">Error 404</a></li>
+                <li><a th:href="@{/public/500}">Error 500</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-column">
+            <h3>Contacto</h3>
+            <p>📍 Dirección: Calle Principal #123</p>
+            <p>📞 Teléfono: +57 123 456 789</p>
+            <p>📧 Email: <a href="mailto:info@agrosellnova.com">info@agrosellnova.com</a></p>
+        </div>
+
+        <div class="footer-column">
+            <h3>Síguenos</h3>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2024 Agrosell Nova. Todos los derechos reservados. <a th:href="@{/terminos}">Términos y
+            condiciones</a></p>
+    </div>
+</footer>
+
+
+<script>
+    document.getElementById('notificationButton').addEventListener('click', function () {
+        alert("No tienes notificaciones pendientes");
+    });
+
+    (function () {
+        'use strict';
+        const forms = document.querySelectorAll('.needs-validation');
+        Array.prototype.slice.call(forms).forEach(function (form) {
+            form.addEventListener('submit', function (event) {
+                if (!form.checkValidity()) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                }
+                form.classList.add('was-validated');
+            }, false);
+        });
+    })();
+
+    function debounce(func, wait) {
+        let timeout;
+        return function (...args) {
+            const later = () => {
+                clearTimeout(timeout);
+                func.apply(this, args);
+            };
+            clearTimeout(timeout);
+            timeout = setTimeout(later, wait);
+        };
+    }
+
+    window.addEventListener("scroll", debounce(function () {
+        const menuBar = document.querySelector(".menu-bar");
+        if (window.scrollY > 50) {
+            menuBar.classList.add("scrolled");
+        } else {
+            menuBar.classList.remove("scrolled");
+        }
+    }, 100));
+
+    const toggleButton = document.getElementById('menu-toggle');
+    const menuBar = document.getElementById('menu-bar');
+
+    toggleButton.addEventListener('click', () => {
+        menuBar.classList.toggle('active');
+    });
+</script>
+</body>
+</html>

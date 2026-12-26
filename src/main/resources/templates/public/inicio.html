@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agrosell Nova</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.10.0/font/bootstrap-icons.min.css">
+    <meta name="google-site-verification" content="68RWkJz6Q9zv2KrJiyNPlrbQa_jsxJDnEc85GMTK7gI" />
+</head>
+<body>
+
+<header class="top-bar">
+    <div class="header-content">
+        <img src="https://i.ibb.co/CjJWMHJ/logo.png" alt="Agrosell Nova" class="logo">
+        <h1 class="menu-title">AGROSELL NOVA</h1>
+
+        <div class="panel-option">
+            <button id="panelControl">
+                <a th:href="@{/private/panel_control}" class="menu-icon"><i class="fa fa-cog"></i></a>
+            </button>
+        </div>
+
+        <a th:href="@{/public/carrito}" class="menu-icon">
+            <i class="fas fa-shopping-cart"></i>
+        </a>
+
+        <span class="menu-notification">
+            <button id="notificationButton">
+            <!--<i class="fas fa-bell menu-icon"></i>-->
+            </button>
+        </span>
+
+        <span class="username">
+            <th:block th:if="${usuario != null}">
+                <a th:text="${usuario}" th:href="@{/public/cerrar_sesion}"></a>
+            </th:block>
+            <th:block th:unless="${usuario != null}">
+                <a th:href="@{/public/index}">Iniciar sesión</a>
+            </th:block>
+        </span>
+
+        <a th:href="@{/private/perfil}" class="menu-icon">
+            <i class="bi bi-person-circle" style="font-size: 30px;"></i>
+        </a>
+    </div>
+</header>
+
+<nav class="menu-bar" id="menu-bar">
+    <button class="menu-toggle" id="menu-toggle">&#9776;</button>
+    <ul id="menu-items">
+        <li><a th:href="@{/public/inicio}"><i class="fas fa-home"></i> Inicio</a></li>
+        <li><a th:href="@{/public/productos}"><i class="fas fa-box"></i> Productos</a></li>
+        <!--        <li><a th:href="@{/public/categorias}"><i class="fas fa-list"></i> Categorías</a></li>-->
+        <li><a th:href="@{/public/reservas}"><i class="fas fa-bookmark"></i> Reservas</a></li>
+        <li><a th:href="@{/public/about_us}"><i class="fas fa-info-circle"></i> Sobre nosotros</a></li>
+        <li><a th:href="@{/public/contactanos}"><i class="fas fa-envelope"></i> Contáctanos</a></li>
+        <li><a th:href="@{/public/ayuda}"><i class="fas fa-question-circle"></i> Ayuda</a></li>
+    </ul>
+</nav>
+
+<main>
+    <section class="presentacion-inicio">
+        <div class="presentacion-cuadro-inicio"><i class="fas fa-leaf"></i>
+            <p><a th:href="@{/public/about_us}"> ¡Conoce más sobre nosotros! </a></p>
+        </div>
+        <div class="presentacion-cuadro-inicio"><i class="fas fa-user-plus"></i>
+            <p><a th:href="@{/public/registrarse}">¡Bienvenido, regístrate aquí!</a></p>
+        </div>
+        <div class="presentacion-cuadro-inicio"><i class="fas fa-phone-alt"></i>
+            <p><a th:href="@{/public/contactanos}">¡Contáctate con nosotros!</a></p>
+        </div>
+    </section>
+
+    <section class="presentacion-titulo-inicio">
+        <h1>¡BIENVENIDO!</h1>
+    </section>
+
+    <section class="main-inicio">
+
+        <section class="destacados-inicio">
+
+            <div class="destacados-inicio-titulo">
+                PRODUCTOS MÁS DESTACADOS
+            </div>
+            <div class="productos-grid">
+                <div class="producto-item" th:each="producto : ${productosDestacados}">
+                    <div class="producto-card">
+                        <img th:src="@{${producto.imagen}|}" class="producto-imagen"
+                             th:alt="${producto.nombre}">
+                        <div class="producto-info">
+                            <h5 class="producto-nombre" th:text="${producto.nombre}"></h5>
+                            <p class="producto-descripcion" th:text="${producto.descripcion}"></p>
+                            <p class="producto-precio" th:text="'$' + ${producto.precio}"></p>
+                            <a th:href="@{/public/productos}" class="producto-boton">Ver más</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <section class="noticias">
+            <h2 class="titulo-seccion">📰 Últimas Noticias del Campo</h2>
+            <p class="subtitulo">Mantente informado sobre las novedades del sector agrícola y nuestras iniciativas</p>
+
+            <div class="contenedor-noticias">
+
+                <article class="noticia">
+                    <img src="https://blog.aepla.es/wp-content/uploads/2020/07/principios-agricultura-sostenible-fao-aepla.jpg"
+                         alt="Agricultura sostenible">
+                    <div class="contenido-noticia">
+                        <h3>Avanza la agricultura sostenible en el Caribe colombiano</h3>
+                        <p>Productores locales implementan nuevas técnicas ecológicas para mejorar la calidad del suelo
+                            y proteger el medio ambiente.</p>
+
+                    </div>
+                </article>
+
+
+                <article class="noticia">
+                    <img src="https://tse2.mm.bing.net/th/id/OIP._ZSP9UI052VdsSucHeYpawHaF2?rs=1&pid=ImgDetMain&o=7&rm=3"
+                         alt="Feria agrícola">
+                    <div class="contenido-noticia">
+                        <h3>Agrosell Nova participó en la Feria Agroexpo 2025</h3>
+                        <p>La plataforma presentó sus avances en conexión directa entre campesinos y compradores,
+                            impulsando el comercio justo.</p>
+
+                    </div>
+                </article>
+
+
+                <article class="noticia">
+                    <img src="https://tse1.mm.bing.net/th/id/OIP.5BUFjg4Fizbau0r7lQmziQHaEK?rs=1&pid=ImgDetMain&o=7&rm=3"
+                         alt="Exportaciones">
+                    <div class="contenido-noticia">
+                        <h3>Aumentan las exportaciones de productos orgánicos</h3>
+                        <p>Colombia logra posicionar nuevos productos agrícolas en mercados internacionales gracias al
+                            trabajo de pequeños productores.</p>
+
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <style>
+            .noticias {
+                background-color: #f8f9fa;
+                padding: 60px 20px;
+                text-align: center;
+            }
+
+            .titulo-seccion {
+                font-size: 2rem;
+                color: #2e7d32;
+                margin-bottom: 10px;
+            }
+
+            .subtitulo {
+                font-size: 1.1rem;
+                color: #555;
+                margin-bottom: 40px;
+            }
+
+            .contenedor-noticias {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+                gap: 25px;
+                max-width: 1100px;
+                margin: 0 auto;
+            }
+
+            .noticia {
+                background: #fff;
+                border-radius: 15px;
+                overflow: hidden;
+                box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+                transition: transform 0.3s ease, box-shadow 0.3s ease;
+            }
+
+            .noticia:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+            }
+
+            .noticia img {
+                width: 100%;
+                height: 200px;
+                object-fit: cover;
+            }
+
+            .contenido-noticia {
+                padding: 20px;
+                text-align: left;
+            }
+
+            .contenido-noticia h3 {
+                font-size: 1.2rem;
+                color: #2e7d32;
+                margin-bottom: 10px;
+            }
+
+            .contenido-noticia p {
+                color: #666;
+                font-size: 0.95rem;
+                margin-bottom: 15px;
+            }
+
+            .boton-leer {
+                display: inline-block;
+                padding: 8px 15px;
+                background-color: #2e7d32;
+                color: #fff;
+                border-radius: 8px;
+                text-decoration: none;
+                font-size: 0.9rem;
+                transition: background-color 0.3s ease;
+            }
+
+            .boton-leer:hover {
+                background-color: #1b5e20;
+            }
+        </style>
+
+
+        <section class="opiniones">
+            <h2 class="titulo-seccion">Opiniones de Nuestros Usuarios</h2>
+
+            <div class="carrusel-opiniones">
+                <div class="opinion active">
+                    <p>"Gracias a esta plataforma, puedo vender mis productos directamente y obtener mejores
+                        ganancias."</p>
+                    <h4>- Juan Pérez, Productor de Café</h4>
+                </div>
+                <div class="opinion">
+                    <p>"Me encanta la calidad de los productos y la rapidez en las entregas. Todo muy fresco."</p>
+                    <h4>- María González, Compradora</h4>
+                </div>
+                <div class="opinion">
+                    <p>"Es una gran iniciativa que apoya al campo y promueve el comercio justo."</p>
+                    <h4>- Luis Rodríguez, Agricultor</h4>
+                </div>
+                <div class="opinion">
+                    <p>"Desde que uso esta plataforma, mis ventas han aumentado y tengo contacto directo con mis
+                        clientes."</p>
+                    <h4>- Ana Torres, Productora de Frutas</h4>
+                </div>
+                <div class="opinion">
+                    <p>"Excelente experiencia. Todo es muy intuitivo y los productos son de excelente calidad."</p>
+                    <h4>- Pedro Martínez, Cliente frecuente</h4>
+                </div>
+            </div>
+
+            <div class="controles">
+                <button class="prev">&#10094;</button>
+                <button class="next">&#10095;</button>
+            </div>
+        </section>
+
+        <style>
+
+            .opiniones {
+                background: linear-gradient(#e8f5e9, #e4f2e7, #d9ede0); /* degradado suave verde claro */
+                padding: 50px 0 30px 0; /* reduce el espacio inferior */
+                margin: 0;
+                border: none;
+                box-shadow: none;
+                text-align: center;
+                transition: background 0.3s ease-in-out;
+            }
+
+
+            footer {
+                margin-top: 0 !important;
+                padding-top: 0 !important;
+            }
+
+
+            .carrusel-opiniones {
+                position: relative;
+                max-width: 700px;
+                margin: 0 auto;
+                overflow: hidden;
+            }
+
+            .opinion {
+                display: none;
+                opacity: 0;
+                transition: opacity 0.6s ease;
+            }
+
+            .opinion.active {
+                display: block;
+                opacity: 1;
+            }
+
+            .opinion p {
+                font-size: 1.1rem;
+                color: #333;
+                margin-bottom: 15px;
+                line-height: 1.5;
+            }
+
+            .opinion h4 {
+                color: #2e7d32;
+                font-weight: 600;
+            }
+
+            /* ===== Botones del carrusel ===== */
+            .controles {
+                margin-top: 25px;
+            }
+
+            .controles button {
+                background-color: #28a745;
+                color: white;
+                border: none;
+                padding: 10px 16px;
+                margin: 0 8px;
+                border-radius: 50%;
+                font-size: 18px;
+                cursor: pointer;
+                transition: background 0.3s ease;
+            }
+
+            .controles button:hover {
+                background-color: #1e7e34;
+            }
+        </style>
+
+
+    </section>
+</main>
+
+<footer class="footer">
+    <div class="footer-container">
+        <div class="footer-column">
+            <h3>Enlaces rápidos</h3>
+            <ul>
+                <li><a th:href="@{/public/inicio}">Inicio</a></li>
+                <!--                <li><a th:href="@{/public/categorias}">Categorías</a></li>-->
+                <li><a th:href="@{/public/contactanos}">Contáctanos</a></li>
+                <li><a th:href="@{/public/about_us}">Sobre nosotros</a></li>
+                <li><a th:href="@{/public/mapa}">Mapa del sitio</a></li>
+                <li><a th:href="@{/public/404}">Error 404</a></li>
+                <li><a th:href="@{/public/500}">Error 500</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-column">
+            <h3>Contacto</h3>
+            <p>📍 Dirección: Calle Principal #123</p>
+            <p>📞 Teléfono: +57 123 456 789</p>
+            <p>📧 Email: <a href="mailto:info@agrosellnova.com">info@agrosellnova.com</a></p>
+        </div>
+
+        <div class="footer-column">
+            <h3>Síguenos</h3>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2024 Agrosell Nova. Todos los derechos reservados. <a th:href="@{/terminos}">Términos y
+            condiciones</a></p>
+    </div>
+</footer>
+
+<script>
+    document.getElementById('notificationButton').addEventListener('click', function () {
+        alert("No tienes notificaciones pendientes");
+    });
+
+    function debounce(func, wait) {
+        let timeout;
+        return function (...args) {
+            const later = () => {
+                clearTimeout(timeout);
+                func.apply(this, args);
+            };
+            clearTimeout(timeout);
+            timeout = setTimeout(later, wait);
+        };
+    }
+
+    window.addEventListener("scroll", debounce(function () {
+        const menuBar = document.querySelector(".menu-bar");
+        if (window.scrollY > 50) {
+            menuBar.classList.add("scrolled");
+        } else {
+            menuBar.classList.remove("scrolled");
+        }
+    }, 100));
+
+    const toggleButton = document.getElementById('menu-toggle');
+    const menuBar = document.getElementById('menu-bar');
+
+    toggleButton.addEventListener('click', () => {
+        menuBar.classList.toggle('active');
+    });
+</script>
+
+<script>
+    let indice = 0;
+    const opiniones = document.querySelectorAll(".opinion");
+    const prevBtn = document.querySelector(".prev");
+    const nextBtn = document.querySelector(".next");
+
+    function mostrarOpinion(nueva) {
+        opiniones[indice].classList.remove("active");
+        indice = (nueva + opiniones.length) % opiniones.length;
+        opiniones[indice].classList.add("active");
+    }
+
+    prevBtn.addEventListener("click", () => mostrarOpinion(indice - 1));
+    nextBtn.addEventListener("click", () => mostrarOpinion(indice + 1));
+
+    // Cambio automático cada 6 segundos
+    setInterval(() => mostrarOpinion(indice + 1), 6000);
+</script>
+
+
+</body>
+</html>
